@@ -1,6 +1,24 @@
-# Myth Map Tools
+# Myth 2 Map Tools
 
-Small console tools for extracting, editing, and rebuilding **Myth: The Fallen Lords** map assets.
+Small console tools for extracting, editing, and rebuilding **Myth II: Soulblighter** map assets.
+
+## Upfront
+
+This project was based on my original code and notes from the 90s, which was made possible in large part by information discovered by many other brilliant map hackers in the Myth:TFL modding community at that time.
+
+The point: I am 65 years old with 3 dogs, a family, and other commitments. I have neither the time nor the inclination to spend days or weeks updating this code for modernity, but I have much nostalgia for Myth OG and Myth 2, and I thought it would be fun to see what could come of these old tools.
+
+And so I did, with the help of both Claude Code and Codex AI coding tools. Without them, this would have never happened. Regardless of all the hate for "vibe coding," these tools are incredibly helpful.
+
+## Background
+
+In the late 90s I created software called MythTech for Mac OS. MythTech was, to the best of my knowledge, the first publicly available tool to allow modders to graphically edit Myth: The Fallen Lords map meshes.
+
+The process was a bit of a hack in that MythTech didn't know anything about 3D file formats. All of the exportable map elements were created as image files, which could be brought into Photoshop or other image editing software as layers. It was surprisingly effective for what it was. Using just a grayscale image, 3D terrain could be created and imported back into Myth's mesh files.
+
+MythTech had many other utility functions, but that's the gist of it.
+
+The tools here were based on that old Metroworks Codewarrior project. First working as MythTech did with Myth: TFL maps, but then moving to focus on Myth II: Soulblighter maps. 
 
 ## Building
 
@@ -11,54 +29,59 @@ cmake ..
 cmake --build .
 ```
 
+### Source Layout
+
+- `tfl/` contains Myth: The Fallen Lords-era tools and exploratory helpers.
+- `myth2/` contains Myth II: Soulblighter tools and shared Myth II headers.
+
 ### Quick compile (MSVC)
 ```
-cl /EHsc /O2 myth_extract.cpp /Fe:myth_extract.exe
-cl /EHsc /O2 myth_assemble.cpp /Fe:myth_assemble.exe
-cl /EHsc /O2 myth_mesh.cpp /Fe:myth_mesh.exe
-cl /EHsc /O2 myth_mesh_import.cpp /Fe:myth_mesh_import.exe
-cl /EHsc /O2 myth2_dump.cpp /Fe:myth2_dump.exe
-cl /EHsc /O2 myth2_extract.cpp /Fe:myth2_extract.exe
-cl /EHsc /O2 myth2_mesh.cpp /Fe:myth2_mesh.exe
-cl /EHsc /O2 myth2_water_mesh.cpp /Fe:myth2_water_mesh.exe
-cl /EHsc /O2 myth2_water_depth.cpp /Fe:myth2_water_depth.exe
-cl /EHsc /O2 myth2_mesh_import.cpp /Fe:myth2_mesh_import.exe
-cl /EHsc /O2 myth2_mesh_diff.cpp /Fe:myth2_mesh_diff.exe
-cl /EHsc /O2 myth2_mesh_dump.cpp /Fe:myth2_mesh_dump.exe
-cl /EHsc /O2 myth2_mesh_summary.cpp /Fe:myth2_mesh_summary.exe
-cl /EHsc /O2 myth2_normal_analyze.cpp /Fe:myth2_normal_analyze.exe
-cl /EHsc /O2 myth2_normal_compare.cpp /Fe:myth2_normal_compare.exe
-cl /EHsc /O2 myth2_normal_table.cpp /Fe:myth2_normal_table.exe
-cl /EHsc /O2 myth2_media_height.cpp /Fe:myth2_media_height.exe
-cl /EHsc /O2 myth2_media_dump.cpp /Fe:myth2_media_dump.exe
-cl /EHsc /O2 myth2_core_dump.cpp /Fe:myth2_core_dump.exe
-cl /EHsc /O2 myth2_proj_dump.cpp /Fe:myth2_proj_dump.exe
-cl /EHsc /O2 myth2_assemble.cpp /Fe:myth2_assemble.exe
+cl /EHsc /O2 tfl\myth_extract.cpp /Fe:myth_extract.exe
+cl /EHsc /O2 tfl\myth_assemble.cpp /Fe:myth_assemble.exe
+cl /EHsc /O2 tfl\myth_mesh.cpp /Fe:myth_mesh.exe
+cl /EHsc /O2 tfl\myth_mesh_import.cpp /Fe:myth_mesh_import.exe
+cl /EHsc /O2 myth2\myth2_dump.cpp /Fe:myth2_dump.exe
+cl /EHsc /O2 myth2\myth2_extract.cpp /Fe:myth2_extract.exe
+cl /EHsc /O2 myth2\myth2_mesh.cpp /Fe:myth2_mesh.exe
+cl /EHsc /O2 myth2\myth2_water_mesh.cpp /Fe:myth2_water_mesh.exe
+cl /EHsc /O2 myth2\myth2_water_depth.cpp /Fe:myth2_water_depth.exe
+cl /EHsc /O2 myth2\myth2_mesh_import.cpp /Fe:myth2_mesh_import.exe
+cl /EHsc /O2 myth2\myth2_mesh_diff.cpp /Fe:myth2_mesh_diff.exe
+cl /EHsc /O2 myth2\myth2_mesh_dump.cpp /Fe:myth2_mesh_dump.exe
+cl /EHsc /O2 myth2\myth2_mesh_summary.cpp /Fe:myth2_mesh_summary.exe
+cl /EHsc /O2 myth2\myth2_normal_analyze.cpp /Fe:myth2_normal_analyze.exe
+cl /EHsc /O2 myth2\myth2_normal_compare.cpp /Fe:myth2_normal_compare.exe
+cl /EHsc /O2 myth2\myth2_normal_table.cpp /Fe:myth2_normal_table.exe
+cl /EHsc /O2 myth2\myth2_media_height.cpp /Fe:myth2_media_height.exe
+cl /EHsc /O2 myth2\myth2_media_dump.cpp /Fe:myth2_media_dump.exe
+cl /EHsc /O2 myth2\myth2_core_dump.cpp /Fe:myth2_core_dump.exe
+cl /EHsc /O2 myth2\myth2_proj_dump.cpp /Fe:myth2_proj_dump.exe
+cl /EHsc /O2 myth2\myth2_assemble.cpp /Fe:myth2_assemble.exe
 ```
 
 ### Quick compile (GCC / Clang)
 ```
-g++ -std=c++17 -O2 myth_extract.cpp -o myth_extract
-g++ -std=c++17 -O2 myth_assemble.cpp -o myth_assemble
-g++ -std=c++17 -O2 myth_mesh.cpp -o myth_mesh
-g++ -std=c++17 -O2 myth_mesh_import.cpp -o myth_mesh_import
-g++ -std=c++17 -O2 myth2_dump.cpp -o myth2_dump
-g++ -std=c++17 -O2 myth2_extract.cpp -o myth2_extract
-g++ -std=c++17 -O2 myth2_mesh.cpp -o myth2_mesh
-g++ -std=c++17 -O2 myth2_water_mesh.cpp -o myth2_water_mesh
-g++ -std=c++17 -O2 myth2_water_depth.cpp -o myth2_water_depth
-g++ -std=c++17 -O2 myth2_mesh_import.cpp -o myth2_mesh_import
-g++ -std=c++17 -O2 myth2_mesh_diff.cpp -o myth2_mesh_diff
-g++ -std=c++17 -O2 myth2_mesh_dump.cpp -o myth2_mesh_dump
-g++ -std=c++17 -O2 myth2_mesh_summary.cpp -o myth2_mesh_summary
-g++ -std=c++17 -O2 myth2_normal_analyze.cpp -o myth2_normal_analyze
-g++ -std=c++17 -O2 myth2_normal_compare.cpp -o myth2_normal_compare
-g++ -std=c++17 -O2 myth2_normal_table.cpp -o myth2_normal_table
-g++ -std=c++17 -O2 myth2_media_height.cpp -o myth2_media_height
-g++ -std=c++17 -O2 myth2_media_dump.cpp -o myth2_media_dump
-g++ -std=c++17 -O2 myth2_core_dump.cpp -o myth2_core_dump
-g++ -std=c++17 -O2 myth2_proj_dump.cpp -o myth2_proj_dump
-g++ -std=c++17 -O2 myth2_assemble.cpp -o myth2_assemble
+g++ -std=c++17 -O2 tfl/myth_extract.cpp -o myth_extract
+g++ -std=c++17 -O2 tfl/myth_assemble.cpp -o myth_assemble
+g++ -std=c++17 -O2 tfl/myth_mesh.cpp -o myth_mesh
+g++ -std=c++17 -O2 tfl/myth_mesh_import.cpp -o myth_mesh_import
+g++ -std=c++17 -O2 myth2/myth2_dump.cpp -o myth2_dump
+g++ -std=c++17 -O2 myth2/myth2_extract.cpp -o myth2_extract
+g++ -std=c++17 -O2 myth2/myth2_mesh.cpp -o myth2_mesh
+g++ -std=c++17 -O2 myth2/myth2_water_mesh.cpp -o myth2_water_mesh
+g++ -std=c++17 -O2 myth2/myth2_water_depth.cpp -o myth2_water_depth
+g++ -std=c++17 -O2 myth2/myth2_mesh_import.cpp -o myth2_mesh_import
+g++ -std=c++17 -O2 myth2/myth2_mesh_diff.cpp -o myth2_mesh_diff
+g++ -std=c++17 -O2 myth2/myth2_mesh_dump.cpp -o myth2_mesh_dump
+g++ -std=c++17 -O2 myth2/myth2_mesh_summary.cpp -o myth2_mesh_summary
+g++ -std=c++17 -O2 myth2/myth2_normal_analyze.cpp -o myth2_normal_analyze
+g++ -std=c++17 -O2 myth2/myth2_normal_compare.cpp -o myth2_normal_compare
+g++ -std=c++17 -O2 myth2/myth2_normal_table.cpp -o myth2_normal_table
+g++ -std=c++17 -O2 myth2/myth2_media_height.cpp -o myth2_media_height
+g++ -std=c++17 -O2 myth2/myth2_media_dump.cpp -o myth2_media_dump
+g++ -std=c++17 -O2 myth2/myth2_core_dump.cpp -o myth2_core_dump
+g++ -std=c++17 -O2 myth2/myth2_proj_dump.cpp -o myth2_proj_dump
+g++ -std=c++17 -O2 myth2/myth2_assemble.cpp -o myth2_assemble
 ```
 
 ---
@@ -111,11 +134,13 @@ Lists tags in Myth II `dng2` plugin files and `mth2` local tag files.
 
 ### `myth2_extract`
 ```
-myth2_extract <tags_folder> <meshtag> [--ora]
+myth2_extract <tags_folder> <meshtag> [output_folder] [--ora]
+myth2_extract <tags_folder> <meshtag> --out <output_folder> [--ora]
 ```
 
 First-pass Myth II map extractor. It scans the supplied Myth II tags folder,
-finds the requested `mesh` tag and its referenced assets, and writes:
+finds the requested `mesh` tag and its referenced assets, and writes to
+`output_folder`, or to `<meshtag>/` when no output folder is supplied:
 
 - `raw/mesh_tag.bin`
 - `terrain/terrain_tag.bin`
