@@ -146,7 +146,7 @@ Typical workflow from bash:
     ...replacement text...
     ENDNEW
 
-    python3 tools/patch.py myth_extract.cpp /tmp/old.txt /tmp/new.txt
+    python3 tools/patch.py tfl/myth_extract.cpp /tmp/old.txt /tmp/new.txt
 """
 import sys, os
 
@@ -207,7 +207,7 @@ cat > /tmp/new.txt << 'ENDNEW'
 ...replacement text...
 ENDNEW
 
-python3 tools/patch.py myth_extract.cpp /tmp/old.txt /tmp/new.txt
+python3 tools/patch.py tfl/myth_extract.cpp /tmp/old.txt /tmp/new.txt
 ```
 
 ---
@@ -1871,3 +1871,24 @@ were still rejected. The stable outcome is:
 
 - keep `OBJ` as the only supported terrain interchange export for now
 - revisit `3DMF` only if we obtain a known-good sample file to diff against
+
+## Source tree reorganization
+
+The C++ source files were split by game lineage:
+
+- `myth2/`
+  - all `myth2_*` tools
+  - shared Myth II header `myth2_mesh_flags.h`
+- `tfl/`
+  - TFL-era `myth_*` tools
+  - exploratory helpers `gor_dump.cpp`, `grid_dump.cpp`, and `shadow_check.cpp`
+
+`CMakeLists.txt` was updated so executable target names are unchanged; only the
+source paths changed. The README quick-compile examples and relevant doc links
+were updated to the new paths.
+
+Verification:
+
+- `cmake -S . -B build`
+- full Release build passed after setting `TEMP`/`TMP` to `build/tmp` to avoid
+  unrelated MSBuild temp-file permission errors under `E:\Temp`

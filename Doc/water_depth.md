@@ -67,9 +67,9 @@ For sprite Z-sorting and projectile collision, "the height of this cell" means *
 
 Two separate tools mirror this duality:
 
-- [`myth2_water_depth.cpp`](myth2_water_depth.cpp) — **populates the gameplay tier** from the geometry tracks. Takes a terrain OBJ + water OBJ, computes `depth = water_z - terrain_z` per cell, and classifies into 4 tiers using user-supplied `level1/level2/level3` thresholds ([line 170-178](myth2_water_depth.cpp#L170-L178)). This is the auto-classifier Loathing didn't have. The output is a `water_generated.bmp` color-coded by tier, ready to be painted into the terrain-type nibbles.
-- [`myth2_media_height.cpp`](myth2_media_height.cpp) — works the geometry side: read/write `media_height` directly.
-- [`myth2_assemble.cpp:496`](myth2_assemble.cpp#L496) `estimateMediaHeight()` — when you flood-fill a wet region without an explicit height, it picks the **maximum** `physical_height` of the cell and its three diagonal neighbors. That's a sensible "fill to the brim" default — the water surface sits at the highest terrain corner of the patch, guaranteeing the cell is at least slightly submerged.
+- [`myth2_water_depth.cpp`](../myth2/myth2_water_depth.cpp) — **populates the gameplay tier** from the geometry tracks. Takes a terrain OBJ + water OBJ, computes `depth = water_z - terrain_z` per cell, and classifies into 4 tiers using user-supplied `level1/level2/level3` thresholds ([line 170-178](../myth2/myth2_water_depth.cpp#L170-L178)). This is the auto-classifier Loathing didn't have. The output is a `water_generated.bmp` color-coded by tier, ready to be painted into the terrain-type nibbles.
+- [`myth2_media_height.cpp`](../myth2/myth2_media_height.cpp) — works the geometry side: read/write `media_height` directly.
+- [`myth2_assemble.cpp:496`](../myth2/myth2_assemble.cpp#L496) `estimateMediaHeight()` — when you flood-fill a wet region without an explicit height, it picks the **maximum** `physical_height` of the cell and its three diagonal neighbors. That's a sensible "fill to the brim" default — the water surface sits at the highest terrain corner of the patch, guaranteeing the cell is at least slightly submerged.
 
 ## Tying it back to the flag bits
 
